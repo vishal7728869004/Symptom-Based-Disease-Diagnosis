@@ -1,0 +1,1241 @@
+                            <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Health Care Center</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --g1:#0a3d1f;--g2:#145a32;--g3:#1e8449;--g4:#27ae60;--g5:#52be80;--g6:#a9dfbf;--g7:#eafaf1;
+      --accent:#00d97e;--cream:#f7fdf9;--ink:#0d1f13;--muted:#4a6957;--border:rgba(39,174,96,0.14);
+      --white:#fff;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Cabinet Grotesk',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+
+    /* ══ STATIC GEOMETRIC BACKGROUND + FADED PHOTO ══ */
+    .geo-bg{
+      position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+      background:var(--cream);
+    }
+    /* Faded medical collage on light bg — doctors/hospital hallway */
+    .geo-bg-photo{
+      position:fixed;inset:0;z-index:0;pointer-events:none;
+      background:
+        url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1400&q=60&fit=crop&crop=center')
+        center/cover no-repeat;
+      opacity:0.028;
+      /* desaturate to near-white */
+      filter:grayscale(60%) brightness(1.3);
+    }
+    /* large faint rings */
+    .geo-bg::before{
+      content:'';position:absolute;
+      width:900px;height:900px;border-radius:50%;
+      border:1.5px solid rgba(39,174,96,0.07);
+      top:-260px;right:-260px;
+      animation:ringPulse 12s ease-in-out infinite;
+    }
+    .geo-bg::after{
+      content:'';position:absolute;
+      width:600px;height:600px;border-radius:50%;
+      border:1.5px solid rgba(39,174,96,0.07);
+      bottom:-180px;left:-150px;
+      animation:ringPulse 15s ease-in-out infinite reverse;
+    }
+    @keyframes ringPulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.05);opacity:1}}
+
+    .geo-lines{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+    .geo-lines svg{width:100%;height:100%}
+
+    /* faint grid */
+    .grid-overlay{
+      position:fixed;inset:0;z-index:0;pointer-events:none;
+      background-image:
+        linear-gradient(rgba(39,174,96,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(39,174,96,0.035) 1px, transparent 1px);
+      background-size:60px 60px;
+    }
+
+    /* diagonal accent stripe */
+    .stripe-accent{
+      position:fixed;top:0;right:0;width:420px;height:100vh;z-index:0;pointer-events:none;
+      background:linear-gradient(160deg, rgba(39,174,96,0.04) 0%, transparent 60%);
+    }
+
+    /* ══ MEDICAL ILLUSTRATION ANIMATIONS ══ */
+    #med-bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+    /* Hospital building — gentle bob */
+    #med-bg g:nth-child(5){animation:medFloat1 14s ease-in-out infinite}
+    /* Doctor figure — slow sway */
+    #med-bg g:nth-child(6){animation:medFloat2 18s ease-in-out infinite;transform-origin:30px 620px}
+    /* Stethoscope — gentle drift */
+    #med-bg g:nth-child(7){animation:medFloat3 11s ease-in-out infinite}
+    /* ECG line 1 — pulse fade */
+    #med-bg g:nth-child(8){animation:ecgPulse 3.5s ease-in-out infinite}
+    /* Pill — rotate + float */
+    #med-bg g:nth-child(9){animation:medFloat1 16s ease-in-out infinite reverse}
+    /* DNA — slow scroll up */
+    #med-bg g:nth-child(10){animation:dnaFloat 20s linear infinite}
+    /* Ambulance — subtle rock */
+    #med-bg g:nth-child(11){animation:medFloat3 13s ease-in-out infinite}
+    /* Medicine bottle */
+    #med-bg g:nth-child(12){animation:medFloat2 15s ease-in-out infinite}
+    /* Microscope */
+    #med-bg g:nth-child(13){animation:medFloat1 17s ease-in-out infinite reverse}
+    /* Heart — heartbeat scale */
+    #med-bg g:nth-child(14){animation:heartBeat 2.2s ease-in-out infinite;transform-origin:610px 55px}
+    /* Syringe */
+    #med-bg g:nth-child(15){animation:medFloat3 12s ease-in-out infinite}
+    /* Caduceus */
+    #med-bg g:nth-child(16){animation:medFloat2 19s ease-in-out infinite}
+    /* ECG line 2 — pulse fade slower */
+    #med-bg g:last-child{animation:ecgPulse 4.5s ease-in-out infinite;animation-delay:1.2s}
+
+    @keyframes medFloat1{
+      0%,100%{transform:translateY(0px)}
+      50%{transform:translateY(-12px)}
+    }
+    @keyframes medFloat2{
+      0%,100%{transform:translateY(0px) rotate(0deg)}
+      33%{transform:translateY(-8px) rotate(0.8deg)}
+      66%{transform:translateY(5px) rotate(-0.5deg)}
+    }
+    @keyframes medFloat3{
+      0%,100%{transform:translateY(0px) translateX(0px)}
+      50%{transform:translateY(-10px) translateX(5px)}
+    }
+    @keyframes ecgPulse{
+      0%,100%{opacity:.055}
+      50%{opacity:.12}
+    }
+    @keyframes dnaFloat{
+      0%{transform:translateY(0px)}
+      100%{transform:translateY(-30px)}
+    }
+    @keyframes heartBeat{
+      0%,100%{transform:scale(1)}
+      14%{transform:scale(1.12)}
+      28%{transform:scale(1)}
+      42%{transform:scale(1.07)}
+      56%{transform:scale(1)}
+    }
+    /* thermometer fill pulse */
+    #med-bg g:nth-child(17){animation:medFloat1 10s ease-in-out infinite}
+
+    .page-wrapper{position:relative;z-index:1}
+
+    /* ══ NAVBAR ══ */
+    .navbar{
+      background:rgba(247,253,249,0.88)!important;
+      backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--border);padding:0!important;
+      position:sticky;top:0;z-index:1000;
+      animation:slideDown .65s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes slideDown{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
+    .navbar .container-fluid{padding:0 36px;height:66px}
+    .navbar-brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+    .brand-orb{
+      width:40px;height:40px;background:linear-gradient(135deg,var(--g3),var(--g1));
+      border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;
+      box-shadow:0 4px 14px rgba(30,132,73,0.35);transition:transform .3s,box-shadow .3s;
+    }
+    .brand-orb:hover{transform:rotate(-8deg) scale(1.05);box-shadow:0 6px 20px rgba(30,132,73,0.5)}
+    .brand-name{font-family:'Instrument Serif',serif;font-size:1.18rem;color:var(--g1);letter-spacing:-.3px}
+    .navbar-nav .nav-link{
+      font-size:.83rem;font-weight:700;color:var(--muted)!important;
+      padding:7px 15px!important;border-radius:8px;transition:all .18s;position:relative;
+    }
+    .navbar-nav .nav-link::after{
+      content:'';position:absolute;bottom:4px;left:50%;right:50%;
+      height:2px;background:var(--g4);border-radius:2px;transition:left .2s,right .2s;
+    }
+    .navbar-nav .nav-link:hover::after,.navbar-nav .nav-link.active::after{left:15px;right:15px}
+    .navbar-nav .nav-link:hover,.navbar-nav .nav-link.active{color:var(--g2)!important}
+
+    /* ══ HERO ══ */
+    /* ══ HERO — Full-bleed medical photo + dark green overlay ══ */
+    .hero{
+      min-height:92vh;
+      position:relative;
+      display:flex;align-items:center;
+      padding:80px 0 70px;
+      overflow:hidden;
+    }
+    /* Photo layer: modern hospital/medical environment */
+    .hero-photo-zoom{
+      position:absolute;inset:0;z-index:0;
+      background:
+        url('https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=1800&q=90&fit=crop&crop=center')
+        center/cover no-repeat;
+      animation:kenBurns 26s ease-in-out infinite alternate;
+      transform-origin:center center;
+    }
+    @keyframes kenBurns{
+      from{transform:scale(1.0)}
+      to{transform:scale(1.08)}
+    }
+    /* Dark overlay — white-transparent tint like the reference, green-tinted */
+    .hero-overlay{
+      position:absolute;inset:0;z-index:1;pointer-events:none;
+      background:linear-gradient(
+        110deg,
+        rgba(8,30,16,0.82) 0%,
+        rgba(10,40,20,0.75) 35%,
+        rgba(12,52,26,0.65) 65%,
+        rgba(8,30,16,0.80) 100%
+      );
+    }
+    /* Subtle white-glaze on right side so form card area is a little brighter */
+    .hero-glaze{
+      position:absolute;inset:0;z-index:2;pointer-events:none;
+      background:radial-gradient(ellipse 60% 80% at 78% 50%, rgba(255,255,255,0.07) 0%, transparent 70%);
+    }
+    /* Fine dot-grid texture over photo */
+    .hero-grid{
+      position:absolute;inset:0;z-index:2;pointer-events:none;
+      background-image:radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size:32px 32px;
+    }
+    /* Decorative green glow orb — top right */
+    .hero-orb{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:2}
+    .orb1{width:500px;height:500px;background:rgba(39,174,96,0.18);top:-120px;right:-60px;animation:orbF 12s ease-in-out infinite}
+    .orb2{width:280px;height:280px;background:rgba(0,217,126,0.10);bottom:-60px;left:8%;animation:orbF 16s ease-in-out infinite reverse}
+    @keyframes orbF{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-20px)}}
+
+    .hero-inner{
+      position:relative;z-index:3;
+      max-width:1140px;margin:0 auto;padding:0 48px;
+      display:grid;grid-template-columns:1.1fr 1fr;gap:72px;align-items:center;
+      width:100%;
+    }
+
+    /* ── Hero left text ── */
+    .hero-chip{
+      display:inline-flex;align-items:center;gap:8px;
+      background:rgba(0,217,126,0.14);
+      border:1px solid rgba(0,217,126,0.32);
+      border-radius:100px;padding:6px 18px;
+      font-size:.7rem;font-weight:800;color:#4fffaa;
+      letter-spacing:1.2px;text-transform:uppercase;
+      margin-bottom:24px;
+      animation:chipIn .6s .1s cubic-bezier(.22,1,.36,1) both;
+    }
+    .chip-dot{width:7px;height:7px;border-radius:50%;background:#4fffaa;animation:chipPulse 1.6s infinite}
+    @keyframes chipIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:translateX(0)}}
+    @keyframes chipPulse{0%,100%{box-shadow:0 0 0 0 rgba(79,255,170,0.5)}50%{box-shadow:0 0 0 7px rgba(79,255,170,0)}}
+
+    .hero-h1{
+      font-family:'Instrument Serif',serif;
+      font-size:4rem;color:#ffffff;
+      line-height:1.06;letter-spacing:-1.8px;
+      margin-bottom:20px;
+      text-shadow:0 2px 40px rgba(0,0,0,0.3);
+      animation:heroIn .8s .18s cubic-bezier(.22,1,.36,1) both;
+    }
+    .hero-h1 em{font-style:italic;color:#4fffaa}
+    @keyframes heroIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+
+    .hero-desc{
+      font-size:.96rem;color:rgba(255,255,255,0.68);
+      line-height:1.85;max-width:440px;margin-bottom:38px;
+      animation:heroIn .8s .32s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    .hero-stats{
+      display:flex;gap:0;
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:16px;padding:18px 24px;
+      backdrop-filter:blur(10px);
+      animation:heroIn .8s .46s cubic-bezier(.22,1,.36,1) both;
+      max-width:380px;
+    }
+    .h-stat{flex:1;text-align:center}
+    .h-stat-num{
+      font-family:'Instrument Serif',serif;font-size:2rem;color:#fff;
+      line-height:1;display:flex;align-items:baseline;justify-content:center;gap:2px;
+    }
+    .h-stat-num sup{font-size:.9rem;color:#4fffaa;font-family:'Cabinet Grotesk',sans-serif;font-weight:900}
+    .h-stat-lbl{font-size:.65rem;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:.8px;margin-top:4px}
+    .stat-div{width:1px;background:rgba(255,255,255,0.12);align-self:stretch;margin:0 4px}
+
+    /* ── Hero form card ── */
+    .hero-form-wrap{animation:heroIn .9s .28s cubic-bezier(.22,1,.36,1) both}
+    .form-card{
+      background:rgba(255,255,255,0.40);
+      backdrop-filter:blur(70px);-webkit-backdrop-filter:blur(70px);
+      border:1px solid rgba(255,255,255,0.18);
+      border-radius:24px;padding:36px 38px;
+      box-shadow:
+        0 32px 80px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.20);
+    }
+    .form-card-title{
+      font-family:"Plus Jakarta Sans", sans-serif;font-size:1.65rem;
+      color: #ffffff;margin-bottom:4px;
+      text-shadow:0 1px 12px rgba(0,0,0,0.6);
+    }
+    .form-card-sub{font-size:.78rem;color: rgb(0 0 0 / 0.51);margin-bottom:22px}
+
+    /* ── AUTOCOMPLETE INPUT ── */
+    .input-wrap{position:relative}
+    .input-icon{position:absolute;left:17px;top:50%;transform:translateY(-50%);font-size:.95rem;pointer-events:none;transition:all .2s;opacity:.5}
+    .symptom-input{
+      width:100%;
+      background: rgb(255 255 255 / 0.45);
+      border:1.5px solid rgb(255 255 255 / 0.18);
+      border-radius:13px;padding:14px 46px 14px 48px;color:#fff;
+      font-family:'Cabinet Grotesk',sans-serif;font-size:.91rem;outline:none;transition:all .25s;
+    }
+    .symptom-input:focus{
+      border-color:#4fffaa;
+      background:rgba(255,255,255,0.14);
+      box-shadow:0 0 0 4px rgba(79,255,170,0.12);
+    }
+    .symptom-input::placeholder{color: rgb(0 0 0 / 0.24)
+    }
+    .input-clear{
+      position:absolute;right:14px;top:50%;transform:translateY(-50%);
+      background:rgba(255,255,255,0.12);border:none;color:rgba(255,255,255,0.5);
+      width:22px;height:22px;border-radius:50%;font-size:.7rem;cursor:pointer;
+      display:none;align-items:center;justify-content:center;transition:all .2s;
+    }
+    .input-clear:hover{background:rgba(255,255,255,0.2);color:#fff}
+    .input-clear.show{display:flex}
+
+    /* Dropdown suggestions */
+    .suggestions-box{
+      position:absolute;top:calc(100% + 6px);left:0;right:0;
+      background:rgba(14,32,18,0.97);backdrop-filter:blur(20px);
+      border:1px solid rgba(255,255,255,0.12);border-radius:14px;
+      overflow:hidden;z-index:200;
+      box-shadow:0 20px 60px rgba(0,0,0,0.4);
+      max-height:240px;overflow-y:auto;
+      display:none;
+    }
+    .suggestions-box.open{display:block;animation:dropIn .2s cubic-bezier(.22,1,.36,1) both}
+    @keyframes dropIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+    .suggestion-item{
+      padding:11px 16px;font-size:.83rem;color:rgba(255,255,255,0.75);cursor:pointer;
+      display:flex;align-items:center;gap:10px;transition:background .15s;font-weight:600;
+    }
+    .suggestion-item:hover,.suggestion-item.focused{background:rgba(0,217,126,0.12);color:var(--accent)}
+    .suggestion-item .sug-icon{font-size:.8rem;opacity:.6}
+    .suggestion-item .sug-weight{
+      margin-left:auto;font-size:.68rem;font-weight:800;
+      padding:2px 8px;border-radius:100px;
+    }
+    .sw-high{background:rgba(229,57,53,0.2);color:#ff8a80}
+    .sw-med{background:rgba(255,165,0,0.2);color:#ffcc80}
+    .sw-low{background:rgba(39,174,96,0.2);color:var(--accent)}
+
+    /* ── SELECTED CHIPS ── */
+    .selected-chips{
+      display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;min-height:0;
+      transition:min-height .2s;
+    }
+    .selected-chips:not(:empty){min-height:34px}
+    .chip{
+      display:inline-flex;align-items:center;gap:6px;
+      background:rgba(0,217,126,0.14);border:1px solid rgba(0,217,126,0.3);
+      border-radius:100px;padding:5px 12px;font-size:.76rem;font-weight:700;
+      color:var(--accent);animation:chipPop .2s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes chipPop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+    .chip-remove{
+      background:rgba(0,217,126,0.2);border:none;color:var(--accent);
+      width:16px;height:16px;border-radius:50%;font-size:.6rem;cursor:pointer;
+      display:flex;align-items:center;justify-content:center;transition:all .15s;
+      padding:0;line-height:1;
+    }
+    .chip-remove:hover{background:rgba(229,57,53,0.3);color:#ff8a80}
+
+    /* ── QUICK TAG BUTTONS ── */
+    .qtag-label{font-size:.69rem;color:rgba(255,255,255,0.3);font-weight:600;margin:16px 0 8px;letter-spacing:.3px}
+    .qtags{display:flex;flex-wrap:wrap;gap:7px}
+    .qtag{
+      background: rgb(255 255 255 / 0.16);border:1px solid rgb(255 255 255 / 0.25);
+      border-radius:100px;padding:5px 13px;font-size:.73rem;font-weight:700;
+      color:rgba(255,255,255,0.65);cursor:pointer;transition:all .18s;
+    }
+    .qtag:hover{background:rgba(79,255,170,0.14);border-color:rgba(79,255,170,0.35);color:#4fffaa;transform:translateY(-2px)}
+    .qtag.used{opacity:.35;pointer-events:none}
+
+    /* voice btn */
+    .form-row-btns{display:flex;align-items:center;gap:10px;margin-top:18px}
+    .btn-voice{
+      background: rgb(251 209 0 / 0.35);border:1.5px solid rgb(246 214 4 / 0.56);
+      color: rgb(255 255 255 / 0.71);border-radius:100px;padding:8px 18px;
+      font-family:'Cabinet Grotesk',sans-serif;font-size:.77rem;font-weight:700;
+      cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px;
+    }
+    .btn-voice:hover{background:rgba(255,255,255,0.1);color:#fff}
+    .btn-voice.listening{border-color:#ff5252;color:#ff5252}
+    .vdot{width:7px;height:7px;border-radius:50%;background:currentColor}
+    .btn-voice.listening .vdot{animation:chipPulse 1s infinite}
+    .chip-count{font-size:.72rem;color: rgb(255 255 255 / 0.65);margin-left:auto}
+    .chip-count span{color:#4fffaa;font-weight:800}
+
+    .transcription-display{font-size:.74rem;color:rgba(255,255,255,0.36);font-style:italic;margin-top:8px;min-height:15px}
+    .alert-msg{background:rgba(229,57,53,0.12);border:1px solid rgba(229,57,53,0.28);border-radius:10px;padding:10px 15px;color:#ff8a80;font-size:.81rem;margin-bottom:14px}
+
+    .btn-predict{
+      width:100%;background:linear-gradient(135deg,#1a9e50 0%,#27ae60 100%);
+      border:none;color:#fff;padding:17px;border-radius:13px;
+      font-family:'Cabinet Grotesk',sans-serif;font-size:.96rem;font-weight:800;
+      cursor:pointer;transition:all .25s;margin-top:20px;
+      display:flex;align-items:center;justify-content:center;gap:10px;
+      letter-spacing:.2px;position:relative;overflow:hidden;
+      box-shadow:0 4px 20px rgba(39,174,96,0.35);
+    }
+    .btn-predict::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.13),transparent);opacity:0;transition:opacity .2s}
+    .btn-predict:hover::before{opacity:1}
+    .btn-predict:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(39,174,96,0.55)}
+    .btn-predict:active{transform:translateY(0)}
+    .btn-arrow{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:rgba(255,255,255,0.18);border-radius:50%;font-size:.82rem;transition:transform .2s}
+    .btn-predict:hover .btn-arrow{transform:translateX(3px)}
+
+    /* ══ FEATURES STRIP ══ */
+    .features-strip{background:var(--white);border-bottom:1px solid var(--border);padding:28px 0}
+    .features-inner{max-width:1100px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+    .feat-item{display:flex;align-items:center;gap:13px;opacity:0;animation:fadeInUp .6s cubic-bezier(.22,1,.36,1) forwards}
+    .feat-item:nth-child(1){animation-delay:.1s}.feat-item:nth-child(2){animation-delay:.2s}
+    .feat-item:nth-child(3){animation-delay:.3s}.feat-item:nth-child(4){animation-delay:.4s}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .feat-icon{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0}
+    .fi-g{background:var(--g7)}.fi-b{background:#e3f2fd}.fi-o{background:#fffde7}.fi-p{background:#f3e5f5}
+    .feat-label{font-size:.81rem;font-weight:800;color:var(--ink);line-height:1.3}
+    .feat-sub{font-size:.7rem;color:var(--muted);margin-top:1px}
+
+    /* ══ RESULTS ══ */
+    /* faded medical photo behind results area */
+    #resultsArea{
+      position:relative;
+    }
+    #resultsArea::before{
+      content:'';
+      position:absolute;inset:0;z-index:0;pointer-events:none;
+      background:
+        url('https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=1400&q=60&fit=crop&crop=center')
+        center/cover no-repeat;
+      opacity:0.032;
+    }
+    #resultsArea > *{position:relative;z-index:1}
+    .results-section{max-width:1100px;margin:0 auto;padding:60px 40px 80px}
+    .section-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+    .eyebrow-line{width:30px;height:2px;background:var(--g4);border-radius:2px}
+    .eyebrow-text{font-size:.71rem;font-weight:800;color:var(--g4);text-transform:uppercase;letter-spacing:1.5px}
+    .section-title{font-family:'Instrument Serif',serif;font-size:2.1rem;color:var(--g1);letter-spacing:-.8px;margin-bottom:5px}
+    .section-sub{font-size:.84rem;color:var(--muted);margin-bottom:38px}
+
+    /* TAB BAR */
+    .tab-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:30px;background:var(--white);padding:7px;border-radius:17px;border:1px solid var(--border);box-shadow:0 2px 12px rgba(0,0,0,0.05)}
+    .rtab{flex:1;min-width:95px;padding:10px 14px;border-radius:11px;font-family:'Cabinet Grotesk',sans-serif;font-size:.79rem;font-weight:800;border:1.5px solid transparent;cursor:pointer;transition:all .22s cubic-bezier(.22,1,.36,1);display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;color:var(--muted);background:transparent}
+    .rtab:hover{background:var(--g7);color:var(--g2);transform:translateY(-1px)}
+    .rtab.active{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.11)}
+    .rtab-icon{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.82rem;flex-shrink:0}
+    .rtab-disease.active{background:#fff5e6;color:#b34500;border-color:#ffc87a} .rtab-disease.active .rtab-icon{background:#ffcc80}
+    .rtab-desc.active{background:#e8f4ff;color:#1a5fa8;border-color:#90caf9}    .rtab-desc.active .rtab-icon{background:#bbdefb}
+    .rtab-prec.active{background:#f0e8ff;color:#5a2d8a;border-color:#ce93d8}    .rtab-prec.active .rtab-icon{background:#e1bee7}
+    .rtab-meds.active{background:#fff0f0;color:#a32020;border-color:#ef9a9a}    .rtab-meds.active .rtab-icon{background:#ffcdd2}
+    .rtab-work.active{background:var(--g7);color:var(--g1);border-color:var(--g6)}   .rtab-work.active .rtab-icon{background:#a5d6a7}
+    .rtab-diet.active{background:#fffde7;color:#8a5e00;border-color:#fff176}    .rtab-diet.active .rtab-icon{background:#fff9c4}
+
+    /* PANELS */
+    .result-panel{display:none}
+    .result-panel.active{display:block;animation:panelReveal .35s cubic-bezier(.22,1,.36,1) both}
+    @keyframes panelReveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+    /* DISEASE PANEL */
+    .disease-panel-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:18px}
+    .disease-main-card{background:linear-gradient(145deg,#0a3d1f,#1e5e35);border-radius:22px;padding:36px;color:#fff;position:relative;overflow:hidden;box-shadow:0 12px 40px rgba(10,61,31,0.3)}
+    .disease-main-card::before{content:'✚';position:absolute;bottom:-20px;right:-10px;font-size:160px;color:rgba(255,255,255,0.04);line-height:1}
+    .disease-label{font-size:.68rem;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:13px}
+    .disease-name-big{font-family:'Instrument Serif',serif;font-size:2.35rem;color:#fff;line-height:1.1;letter-spacing:-.8px;margin-bottom:18px}
+    .disease-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,217,126,0.14);border:1px solid rgba(0,217,126,0.3);border-radius:100px;padding:5px 15px;font-size:.72rem;font-weight:800;color:var(--accent);margin-bottom:18px}
+    .disease-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:chipPulse 1.8s infinite}
+    .disease-note{font-size:.81rem;color:rgba(255,255,255,0.5);line-height:1.75}
+    .disease-side{display:flex;flex-direction:column;gap:12px}
+    .d-mini-card{background:var(--white);border-radius:15px;padding:18px 20px;border:1px solid var(--border);display:flex;align-items:center;gap:14px;transition:all .2s;cursor:default;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+    .d-mini-card:hover{transform:translateX(5px);box-shadow:0 6px 20px rgba(0,0,0,0.08)}
+    .d-mini-icon{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+    .dmi-g{background:var(--g7)}.dmi-b{background:#e3f2fd}.dmi-o{background:#fff3e0}.dmi-y{background:#fff9c4}
+    .d-mini-title{font-size:.76rem;font-weight:800;color:var(--ink)}
+    .d-mini-val{font-size:.7rem;color:var(--muted);margin-top:2px}
+
+    /* DESC */
+    .desc-panel-wrap{background:var(--white);border-radius:22px;border:1px solid var(--border);overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.05)}
+    .desc-header{background:linear-gradient(135deg,#e8f4ff,#f0f7ff);padding:22px 28px;display:flex;align-items:center;gap:15px;border-bottom:1px solid #d0e8ff}
+    .desc-icon-big{width:50px;height:50px;background:#bbdefb;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+    .desc-h-title{font-size:1rem;font-weight:800;color:#0d2a4a}
+    .desc-h-sub{font-size:.72rem;color:#5a8ab0;margin-top:2px}
+    .desc-body{padding:26px 28px}
+    .desc-text{font-size:.93rem;color:var(--muted);line-height:1.9;border-left:3px solid var(--g5);padding-left:18px}
+
+    /* LIST PANELS */
+    .list-panel-wrap{background:var(--white);border-radius:22px;border:1px solid var(--border);overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.05)}
+    .lp-header{padding:20px 28px;display:flex;align-items:center;gap:13px;border-bottom:1px solid #f0f0f0}
+    .lp-icon{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0}
+    .lp-title{font-size:.98rem;font-weight:800;color:var(--ink)}
+    .lp-sub{font-size:.72rem;color:var(--muted);margin-top:2px}
+    .lp-body{padding:22px 26px}
+    .lph-prec{background:#f5f0ff}.lpi-prec{background:#e1bee7}
+    .lph-meds{background:#fff5f5}.lpi-meds{background:#ffcdd2}
+    .lph-work{background:var(--g7)}.lpi-work{background:#a5d6a7}
+    .lph-diet{background:#fffde7}.lpi-diet{background:#fff59d}
+
+    .items-masonry{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+    .ritem{display:flex;align-items:flex-start;gap:10px;padding:13px 15px;border-radius:12px;font-size:.82rem;font-weight:600;border:1px solid;line-height:1.5;transition:all .2s;cursor:default;opacity:0;animation:itemIn .4s cubic-bezier(.22,1,.36,1) forwards}
+    .ritem:hover{transform:translateY(-3px)}
+    .ritem:nth-child(1){animation-delay:.05s}.ritem:nth-child(2){animation-delay:.1s}.ritem:nth-child(3){animation-delay:.15s}
+    .ritem:nth-child(4){animation-delay:.2s}.ritem:nth-child(5){animation-delay:.25s}.ritem:nth-child(6){animation-delay:.3s}
+    .ritem:nth-child(7){animation-delay:.35s}.ritem:nth-child(8){animation-delay:.4s}
+    @keyframes itemIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .ritem-num{width:21px;height:21px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:900;flex-shrink:0;margin-top:2px}
+    .ritem-prec{background:#f8f0ff;border-color:#e1bee7;color:#3d1a5e}.ritem-prec:hover{box-shadow:0 6px 16px rgba(106,27,154,0.12)}.ritem-prec .ritem-num{background:#e1bee7;color:#5a2d8a}
+    .ritem-meds{background:#fff5f5;border-color:#ffcdd2;color:#7b0000}.ritem-meds:hover{box-shadow:0 6px 16px rgba(229,57,53,0.11)}.ritem-meds .ritem-num{background:#ffcdd2;color:#b71c1c}
+    .ritem-work{background:#f0faf5;border-color:#a5d6a7;color:#1b5e20}.ritem-work:hover{box-shadow:0 6px 16px rgba(39,174,96,0.11)}.ritem-work .ritem-num{background:#a5d6a7;color:#2e7d32}
+    .ritem-diet{background:#fffde7;border-color:#fff59d;color:#4a3200}.ritem-diet:hover{box-shadow:0 6px 16px rgba(249,168,37,0.13)}.ritem-diet .ritem-num{background:#fff59d;color:#8a5e00}
+
+    /* DISCLAIMER */
+    .disclaimer{background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #f59e0b;border-radius:13px;padding:14px 18px;margin-top:30px;font-size:.76rem;color:#78350f;line-height:1.7;display:flex;gap:11px;align-items:flex-start}
+    .disclaimer strong{color:#b45309}
+
+    /* SCROLL REVEAL */
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+
+    /* FOOTER */
+    footer{background:var(--g1);color:rgba(255,255,255,0.42);padding:48px 0 34px}
+    .footer-inner{max-width:1100px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:38px}
+    .footer-brand-col .brand-name-f{font-family:'Instrument Serif',serif;font-size:1.25rem;color:#fff;margin-bottom:10px;display:flex;align-items:center;gap:9px}
+    .footer-brand-col p{font-size:.78rem;line-height:1.7;color:rgba(255,255,255,0.36);max-width:230px}
+    .footer-col h4{font-size:.72rem;font-weight:800;color:rgba(255,255,255,0.62);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:13px}
+    .footer-col a{display:block;font-size:.8rem;color:rgba(255,255,255,0.34);text-decoration:none;margin-bottom:8px;transition:color .15s}
+    .footer-col a:hover{color:#fff}
+    .footer-bottom{max-width:1100px;margin:0 auto;padding:18px 40px 0;border-top:1px solid rgba(255,255,255,0.07);display:flex;justify-content:space-between;align-items:center;font-size:.7rem;color:rgba(255,255,255,0.26)}
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      .hero-inner{grid-template-columns:1fr;gap:40px}
+      .hero-h1{font-size:2.6rem}
+      .features-inner{grid-template-columns:repeat(2,1fr)}
+      .disease-panel-grid{grid-template-columns:1fr}
+      .items-masonry{grid-template-columns:repeat(2,1fr)}
+      .footer-inner{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:600px){
+      .hero{padding:58px 0 36px}
+      .hero-inner{padding:0 22px}
+      .hero-h1{font-size:1.95rem}
+      .form-card{padding:26px 20px}
+      .features-inner{grid-template-columns:1fr}
+      .results-section{padding:38px 18px 60px}
+      .tab-bar{overflow-x:auto;flex-wrap:nowrap;padding:6px}
+      .rtab{min-width:auto;flex:0 0 auto;padding:8px 12px;font-size:.74rem}
+      .items-masonry{grid-template-columns:1fr}
+      .footer-inner{grid-template-columns:1fr;gap:22px}
+      .footer-bottom{flex-direction:column;gap:8px;text-align:center}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ BACKGROUND LAYERS ══ -->
+<div class="geo-bg"></div>
+<div class="geo-bg-photo"></div>
+<div class="grid-overlay"></div>
+<div class="stripe-accent"></div>
+
+<!-- ══ MEDICAL ILLUSTRATION BACKGROUND ══ -->
+<!-- Fixed full-page SVG with faded hospital/doctor/medical icons -->
+<svg id="med-bg" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- soft radial gradients for depth -->
+    <radialGradient id="rg1" cx="72%" cy="12%" r="38%"><stop offset="0%" stop-color="rgba(39,174,96,0.06)"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+    <radialGradient id="rg2" cx="8%"  cy="82%" r="32%"><stop offset="0%" stop-color="rgba(39,174,96,0.05)"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+    <radialGradient id="rg3" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(39,174,96,0.03)"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#rg1)"/>
+  <rect width="100%" height="100%" fill="url(#rg2)"/>
+  <rect width="100%" height="100%" fill="url(#rg3)"/>
+
+  <!-- ── HOSPITAL BUILDING — top-left ── -->
+  <g transform="translate(18, 40)" opacity="0.055" fill="none" stroke="#1e8449" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- main building -->
+    <rect x="10" y="40" width="120" height="100" rx="3"/>
+    <!-- roof peak -->
+    <polyline points="0,40 70,5 140,40"/>
+    <!-- door -->
+    <rect x="52" y="105" width="36" height="35" rx="2"/>
+    <!-- windows row 1 -->
+    <rect x="22" y="55" width="22" height="18" rx="1"/>
+    <rect x="96" y="55" width="22" height="18" rx="1"/>
+    <!-- windows row 2 -->
+    <rect x="22" y="82" width="22" height="18" rx="1"/>
+    <rect x="96" y="82" width="22" height="18" rx="1"/>
+    <!-- red cross on building -->
+    <line x1="70" y1="52" x2="70" y2="72"/>
+    <line x1="60" y1="62" x2="80" y2="62"/>
+    <!-- flag pole -->
+    <line x1="70" y1="5" x2="70" y2="-10"/>
+    <polygon points="70,-10 88,-4 70,2" fill="#1e8449"/>
+    <!-- steps -->
+    <line x1="44" y1="140" x2="96" y2="140"/>
+    <line x1="38" y1="145" x2="102" y2="145"/>
+  </g>
+
+  <!-- ── DOCTOR FIGURE — bottom-left ── -->
+  <g transform="translate(30, 620)" opacity="0.05" fill="none" stroke="#1e8449" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- head -->
+    <circle cx="55" cy="18" r="16"/>
+    <!-- body / coat -->
+    <path d="M28 50 Q28 34 55 34 Q82 34 82 50 L88 130 H22 Z"/>
+    <!-- collar -->
+    <path d="M44 34 L55 54 L66 34"/>
+    <!-- stethoscope around neck -->
+    <path d="M40 42 Q30 58 32 75 Q34 90 44 90 Q54 90 54 80"/>
+    <circle cx="54" cy="82" r="6" fill="#1e8449" opacity="0.4"/>
+    <!-- arms -->
+    <line x1="28" y1="60" x2="8" y2="95"/>
+    <line x1="82" y1="60" x2="102" y2="95"/>
+    <!-- clipboard in right hand -->
+    <rect x="98" y="85" width="28" height="36" rx="2"/>
+    <line x1="104" y1="95" x2="120" y2="95"/>
+    <line x1="104" y1="103" x2="120" y2="103"/>
+    <line x1="104" y1="111" x2="114" y2="111"/>
+    <!-- legs -->
+    <line x1="40" y1="130" x2="36" y2="175"/>
+    <line x1="70" y1="130" x2="74" y2="175"/>
+    <!-- shoes -->
+    <ellipse cx="34" cy="178" rx="10" ry="5"/>
+    <ellipse cx="76" cy="178" rx="10" ry="5"/>
+  </g>
+
+  <!-- ── STETHOSCOPE — top-right ── -->
+  <g transform="translate(1180, 55) scale(1.1)" opacity="0.06" fill="none" stroke="#1e8449" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- earpieces -->
+    <line x1="-60" y1="0"  x2="-40" y2="12"/>
+    <line x1=" 60" y1="0"  x2=" 40" y2="12"/>
+    <!-- tubing down -->
+    <path d="M-40 12 Q-38 55 0 65 Q38 55 40 12"/>
+    <!-- chest piece stem -->
+    <line x1="0" y1="65" x2="0" y2="110"/>
+    <!-- chest piece disc -->
+    <circle cx="0" cy="122" r="18"/>
+    <circle cx="0" cy="122" r="10" fill="#1e8449" opacity="0.15"/>
+    <!-- earpiece tips -->
+    <circle cx="-62" cy="-2" r="5" fill="#1e8449" opacity="0.3"/>
+    <circle cx=" 62" cy="-2" r="5" fill="#1e8449" opacity="0.3"/>
+  </g>
+
+  <!-- ── HEARTBEAT / ECG LINE — across hero area ── -->
+  <g transform="translate(200, 310)" opacity="0.055" fill="none" stroke="#1e8449" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="0,30 60,30 80,30 95,0 110,60 125,15 140,45 160,30 260,30 280,30 295,0 310,60 325,15 340,45 360,30 460,30 480,30 495,0 510,60 525,15 540,45 560,30 660,30"/>
+  </g>
+
+  <!-- ── PILL / CAPSULE — mid-right ── -->
+  <g transform="translate(1190, 340)" opacity="0.055" fill="none" stroke="#1e8449" stroke-width="2.5" stroke-linecap="round">
+    <!-- capsule shape rotated 35deg -->
+    <g transform="rotate(-35)">
+      <rect x="-16" y="-52" width="32" height="104" rx="16"/>
+      <line x1="-16" y1="0" x2="16" y2="0"/>
+      <!-- fill half -->
+      <path d="M-16 0 Q-16 52 0 52 Q16 52 16 0 Z" fill="#1e8449" opacity="0.12"/>
+    </g>
+  </g>
+
+  <!-- ── DNA HELIX — left mid ── -->
+  <g transform="translate(8, 290)" opacity="0.05" fill="none" stroke="#1e8449" stroke-width="2" stroke-linecap="round">
+    <!-- left strand -->
+    <path d="M20 0 Q50 25 20 50 Q-10 75 20 100 Q50 125 20 150 Q-10 175 20 200"/>
+    <!-- right strand -->
+    <path d="M60 0 Q30 25 60 50 Q90 75 60 100 Q30 125 60 150 Q90 175 60 200"/>
+    <!-- rungs -->
+    <line x1="25" y1="12" x2="55" y2="8"/>
+    <line x1="12" y1="26" x2="68" y2="24"/>
+    <line x1="16" y1="40" x2="64" y2="42"/>
+    <line x1="28" y1="58" x2="52" y2="62"/>
+    <line x1="12" y1="76" x2="68" y2="74"/>
+    <line x1="16" y1="90" x2="64" y2="92"/>
+    <line x1="28" y1="108" x2="52" y2="112"/>
+    <line x1="12" y1="126" x2="68" y2="124"/>
+    <line x1="16" y1="140" x2="64" y2="142"/>
+    <line x1="28" y1="158" x2="52" y2="162"/>
+    <line x1="12" y1="176" x2="68" y2="174"/>
+    <line x1="20" y1="190" x2="60" y2="192"/>
+  </g>
+
+  <!-- ── AMBULANCE — bottom right ── -->
+  <g transform="translate(1060, 700)" opacity="0.05" fill="none" stroke="#1e8449" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- body -->
+    <rect x="0" y="20" width="160" height="65" rx="6"/>
+    <!-- cab -->
+    <path d="M120 20 L140 5 L165 5 L165 85"/>
+    <!-- windshield -->
+    <path d="M124 20 L142 8 L162 8 L162 22"/>
+    <!-- cross on body -->
+    <line x1="60" y1="36" x2="60" y2="56"/>
+    <line x1="50" y1="46" x2="70" y2="46"/>
+    <!-- side stripe -->
+    <line x1="0" y1="52" x2="120" y2="52"/>
+    <!-- wheels -->
+    <circle cx="38" cy="85" r="18"/>
+    <circle cx="38" cy="85" r="8"/>
+    <circle cx="128" cy="85" r="18"/>
+    <circle cx="128" cy="85" r="8"/>
+    <!-- siren lights -->
+    <rect x="140" y="0" width="12" height="6" rx="2" fill="#1e8449" opacity="0.2"/>
+    <rect x="155" y="0" width="12" height="6" rx="2" fill="#1e8449" opacity="0.1"/>
+  </g>
+
+  <!-- ── MEDICINE BOTTLE — top center-right ── -->
+  <g transform="translate(820, 30)" opacity="0.05" fill="none" stroke="#1e8449" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- cap -->
+    <rect x="12" y="0" width="36" height="14" rx="4"/>
+    <!-- neck -->
+    <rect x="16" y="14" width="28" height="10" rx="1"/>
+    <!-- bottle body -->
+    <rect x="4" y="24" width="52" height="76" rx="8"/>
+    <!-- label -->
+    <rect x="10" y="36" width="40" height="44" rx="3" fill="#1e8449" opacity="0.07"/>
+    <!-- Rx text lines on label -->
+    <text x="18" y="56" font-family="serif" font-size="18" fill="#1e8449" opacity="0.4" stroke="none">Rx</text>
+    <line x1="14" y1="66" x2="46" y2="66"/>
+    <line x1="14" y1="73" x2="38" y2="73"/>
+    <!-- liquid level -->
+    <path d="M6 82 Q30 78 54 82 L54 94 Q4 94 6 94 Z" fill="#1e8449" opacity="0.1"/>
+  </g>
+
+  <!-- ── MICROSCOPE — bottom center ── -->
+  <g transform="translate(520, 660)" opacity="0.05" fill="none" stroke="#1e8449" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- base -->
+    <ellipse cx="55" cy="148" rx="42" ry="8"/>
+    <!-- column -->
+    <rect x="48" y="55" width="14" height="93"/>
+    <!-- arm -->
+    <path d="M55 55 Q55 20 85 18"/>
+    <!-- objective lenses -->
+    <line x1="85" y1="18" x2="85" y2="48"/>
+    <ellipse cx="85" cy="50" rx="8" ry="4"/>
+    <line x1="85" y1="54" x2="85" y2="75"/>
+    <ellipse cx="85" cy="77" rx="6" ry="3"/>
+    <!-- stage -->
+    <rect x="24" y="90" width="62" height="8" rx="2"/>
+    <!-- eyepiece -->
+    <line x1="55" y1="55" x2="55" y2="18"/>
+    <ellipse cx="55" cy="16" rx="10" ry="5"/>
+    <line x1="55" y1="11" x2="55" y2="0"/>
+    <ellipse cx="55" cy="-2" rx="7" ry="4"/>
+    <!-- light -->
+    <line x1="85" y1="94" x2="85" y2="108"/>
+    <ellipse cx="85" cy="110" rx="5" ry="3"/>
+  </g>
+
+  <!-- ── HEART — top center ── -->
+  <g transform="translate(560, 18)" opacity="0.05" fill="none" stroke="#1e8449" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 75 L8 38 Q-5 18 12 8 Q30 -3 50 22 Q70 -3 88 8 Q105 18 92 38 Z" fill="#1e8449" opacity="0.08"/>
+    <!-- pulse line inside heart -->
+    <polyline points="22,48 32,48 38,35 44,62 50,42 56,55 62,48 72,48"/>
+  </g>
+
+  <!-- ── SYRINGE — mid right ── -->
+  <g transform="translate(1145, 490) rotate(-45)" opacity="0.055" fill="none" stroke="#1e8449" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- barrel -->
+    <rect x="-10" y="-60" width="20" height="90" rx="4"/>
+    <!-- plunger -->
+    <rect x="-6" y="-80" width="12" height="22" rx="2"/>
+    <line x1="-14" y1="-70" x2="14" y2="-70"/>
+    <!-- needle hub -->
+    <rect x="-6" y="30" width="12" height="10" rx="1"/>
+    <!-- needle -->
+    <line x1="0" y1="40" x2="0" y2="72"/>
+    <!-- graduation marks -->
+    <line x1="-10" y1="-20" x2="-4" y2="-20"/>
+    <line x1="-10" y1="-5"  x2="-4" y2="-5"/>
+    <line x1="-10" y1="10"  x2="-4" y2="10"/>
+    <!-- liquid fill -->
+    <rect x="-8" y="-2" width="16" height="32" rx="2" fill="#1e8449" opacity="0.1"/>
+  </g>
+
+  <!-- ── CADUCEUS / MEDICAL SYMBOL — far right mid ── -->
+  <g transform="translate(1230, 420)" opacity="0.048" fill="none" stroke="#1e8449" stroke-width="2.2" stroke-linecap="round">
+    <!-- staff -->
+    <line x1="30" y1="0" x2="30" y2="160"/>
+    <!-- wings -->
+    <path d="M30 18 Q60 8 62 22 Q62 36 30 30"/>
+    <path d="M30 18 Q0 8 -2 22 Q-2 36 30 30"/>
+    <!-- snake 1 -->
+    <path d="M30 30 Q52 48 28 66 Q6 84 30 102 Q52 120 30 140"/>
+    <!-- snake 2 -->
+    <path d="M30 30 Q8 48 32 66 Q54 84 30 102 Q8 120 30 140"/>
+    <!-- snake heads -->
+    <ellipse cx="30" cy="155" rx="6" ry="4" transform="rotate(-8,30,155)"/>
+    <ellipse cx="30" cy="145" rx="6" ry="4" transform="rotate(8,30,145)"/>
+  </g>
+
+  <!-- ── SMALL CROSS ICONS scattered ── -->
+  <!-- cross 1 -->
+  <g transform="translate(340, 580)" opacity="0.06" stroke="#1e8449" stroke-width="3" stroke-linecap="round">
+    <line x1="0" y1="-20" x2="0" y2="20"/>
+    <line x1="-20" y1="0" x2="20" y2="0"/>
+  </g>
+  <!-- cross 2 -->
+  <g transform="translate(750, 80)" opacity="0.06" stroke="#1e8449" stroke-width="2.5" stroke-linecap="round">
+    <line x1="0" y1="-14" x2="0" y2="14"/>
+    <line x1="-14" y1="0" x2="14" y2="0"/>
+  </g>
+  <!-- cross 3 -->
+  <g transform="translate(980, 620)" opacity="0.05" stroke="#1e8449" stroke-width="2" stroke-linecap="round">
+    <line x1="0" y1="-10" x2="0" y2="10"/>
+    <line x1="-10" y1="0" x2="10" y2="0"/>
+  </g>
+  <!-- cross 4 -->
+  <g transform="translate(1080, 180)" opacity="0.05" stroke="#1e8449" stroke-width="2" stroke-linecap="round">
+    <line x1="0" y1="-12" x2="0" y2="12"/>
+    <line x1="-12" y1="0" x2="12" y2="0"/>
+  </g>
+
+  <!-- ── THERMOMETER — left side mid ── -->
+  <g transform="translate(158, 400)" opacity="0.055" fill="none" stroke="#1e8449" stroke-width="2.2" stroke-linecap="round">
+    <!-- body -->
+    <rect x="-6" y="-65" width="12" height="80" rx="6"/>
+    <!-- bulb -->
+    <circle cx="0" cy="22" r="12"/>
+    <!-- mercury fill -->
+    <rect x="-4" y="-20" width="8" height="42" rx="4" fill="#1e8449" opacity="0.18"/>
+    <circle cx="0" cy="22" r="9" fill="#1e8449" opacity="0.18"/>
+    <!-- tick marks -->
+    <line x1="6" y1="-50" x2="12" y2="-50"/>
+    <line x1="6" y1="-36" x2="12" y2="-36"/>
+    <line x1="6" y1="-22" x2="12" y2="-22"/>
+    <line x1="6" y1="-8"  x2="12" y2="-8"/>
+  </g>
+
+  <!-- ── SECOND ECG line (lower page area) ── -->
+  <g transform="translate(0, 580)" opacity="0.04" fill="none" stroke="#1e8449" stroke-width="1.8" stroke-linecap="round">
+    <polyline points="0,20 80,20 100,20 115,0 130,40 145,8 160,28 180,20 300,20 320,20 335,0 350,40 365,8 380,28 400,20 520,20 540,20 555,0 570,40 585,8 600,28 620,20 740,20 760,20 775,0 790,40 805,8 820,28 840,20 960,20 980,20 995,0 1010,40 1025,8 1040,28 1060,20 1280,20 1300,20 1315,0 1330,40 1345,8 1360,28 1380,20 1500,20"/>
+  </g>
+
+</svg>
+
+<div class="page-wrapper">
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+      <div class="brand-orb">✚</div>
+      <span class="brand-name">Health Care Center</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="/developer">Developer</a></li>
+        <li class="nav-item"><a class="nav-link" href="/blog">Blog</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-photo-zoom"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-glaze"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+
+  <div class="hero-inner">
+    <!-- Left copy -->
+    <div class="hero-left">
+      <div class="hero-chip"><span class="chip-dot"></span> AI-Powered Diagnostics</div>
+      <h1 class="hero-h1">Smart Health<br><em>Diagnosis</em> &amp;<br>Guidance</h1>
+      <p class="hero-desc">Describe your symptoms and receive an instant AI-driven diagnosis — with personalized precautions, medications, diet plans, and workout routines.</p>
+      <div class="hero-stats">
+        <div class="h-stat">
+          <div class="h-stat-num">40<sup>+</sup></div>
+          <div class="h-stat-lbl">Diseases</div>
+        </div>
+        <div class="stat-div"></div>
+        <div class="h-stat">
+          <div class="h-stat-num">130<sup>+</sup></div>
+          <div class="h-stat-lbl">Symptoms</div>
+        </div>
+        <div class="stat-div"></div>
+        <div class="h-stat">
+          <div class="h-stat-num">6</div>
+          <div class="h-stat-lbl">Result types</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right — Form -->
+    <div class="hero-form-wrap">
+      <div class="form-card">
+        <div class="form-card-title">Check your symptoms</div>
+        <div class="form-card-sub">Type to search or pick from suggestions below</div>
+
+        <form action="/predict" method="post" id="symptomForm">
+          {% if message %}
+          <div class="alert-msg">⚠ {{ message }}</div>
+          {% endif %}
+
+          <!-- Hidden field that gets final comma-joined value -->
+          <input type="hidden" name="symptoms" id="symptomsHidden">
+
+          <!-- Visible autocomplete input -->
+          <div class="input-wrap">
+            <span class="input-icon">🔍</span>
+            <input
+              type="text"
+              class="symptom-input"
+              id="symptomSearch"
+              placeholder="Search symptom, e.g. fever, headache…"
+              autocomplete="off"
+            >
+            <button type="button" class="input-clear" id="clearSearch" title="Clear">✕</button>
+            <div class="suggestions-box" id="suggBox"></div>
+          </div>
+
+          <!-- Selected chips -->
+          <div class="selected-chips" id="selectedChips"></div>
+
+          <!-- Quick-pick tags (top 15 from CSV by weight) -->
+          <div class="qtag-label">Quick-pick common symptoms:</div>
+          <div class="qtags" id="quickTags">
+            <span class="qtag" data-sym="fever" onclick="addSymptom('fever',5,this)">🌡 Fever</span>
+            <span class="qtag" data-sym="headache" onclick="addSymptom('headache',3,this)">🤕 Headache</span>
+            <span class="qtag" data-sym="cough" onclick="addSymptom('cough',4,this)">😷 Cough</span>
+            <span class="qtag" data-sym="fatigue" onclick="addSymptom('fatigue',4,this)">😴 Fatigue</span>
+            <span class="qtag" data-sym="nausea" onclick="addSymptom('nausea',5,this)">🤢 Nausea</span>
+            <span class="qtag" data-sym="vomiting" onclick="addSymptom('vomiting',5,this)">🤮 Vomiting</span>
+            <span class="qtag" data-sym="high_fever" onclick="addSymptom('high_fever',7,this)">🔥 High Fever</span>
+            <span class="qtag" data-sym="breathlessness" onclick="addSymptom('breathlessness',4,this)">💨 Breathlessness</span>
+            <span class="qtag" data-sym="chest_pain" onclick="addSymptom('chest_pain',7,this)">💔 Chest Pain</span>
+            <span class="qtag" data-sym="joint_pain" onclick="addSymptom('joint_pain',3,this)">🦴 Joint Pain</span>
+            <span class="qtag" data-sym="skin_rash" onclick="addSymptom('skin_rash',3,this)">🩹 Skin Rash</span>
+            <span class="qtag" data-sym="diarrhoea" onclick="addSymptom('diarrhoea',6,this)">🏥 Diarrhoea</span>
+            <span class="qtag" data-sym="back_pain" onclick="addSymptom('back_pain',3,this)">🔙 Back Pain</span>
+            <span class="qtag" data-sym="sweating" onclick="addSymptom('sweating',3,this)">💧 Sweating</span>
+            <span class="qtag" data-sym="itching" onclick="addSymptom('itching',1,this)">✋ Itching</span>
+          </div>
+
+          <div class="form-row-btns">
+            <button type="button" id="voiceBtn" class="btn-voice">
+              <span class="vdot"></span> Voice input
+            </button>
+            <span class="chip-count">Selected: <span id="chipCount">0</span></span>
+          </div>
+          <div class="transcription-display" id="transcription"></div>
+
+          <button type="submit" class="btn-predict" id="predictBtn">
+            Analyze Symptoms <span class="btn-arrow">→</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES STRIP ══ -->
+<div class="features-strip">
+  <div class="features-inner">
+    <div class="feat-item"><div class="feat-icon fi-g">🧬</div><div><div class="feat-label">ML-Based Prediction</div><div class="feat-sub">Decision tree algorithm</div></div></div>
+    <div class="feat-item"><div class="feat-icon fi-b">💊</div><div><div class="feat-label">Medication Guidance</div><div class="feat-sub">Curated treatment options</div></div></div>
+    <div class="feat-item"><div class="feat-icon fi-o">🥗</div><div><div class="feat-label">Diet Plans</div><div class="feat-sub">Nutrition for recovery</div></div></div>
+    <div class="feat-item"><div class="feat-icon fi-p">🛡</div><div><div class="feat-label">Precaution Steps</div><div class="feat-sub">Stay safe &amp; prevent spread</div></div></div>
+  </div>
+</div>
+
+<!-- ══ RESULTS ══ -->
+{% if predicted_disease %}
+<div id="resultsArea">
+  <div class="results-section">
+    <div class="reveal">
+      <div class="section-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">AI Results</span></div>
+      <div class="section-title">Your Diagnosis Report</div>
+      <p class="section-sub">Explore all categories using the tabs below</p>
+    </div>
+
+    <div class="tab-bar reveal">
+      <button class="rtab rtab-disease active" onclick="showTab('disease',this)"><div class="rtab-icon">🩺</div> Disease</button>
+      <button class="rtab rtab-desc"           onclick="showTab('desc',this)">  <div class="rtab-icon">📋</div> Description</button>
+      <button class="rtab rtab-prec"           onclick="showTab('prec',this)">  <div class="rtab-icon">🛡</div> Precaution</button>
+      <button class="rtab rtab-meds"           onclick="showTab('meds',this)">  <div class="rtab-icon">💊</div> Medications</button>
+      <button class="rtab rtab-work"           onclick="showTab('work',this)">  <div class="rtab-icon">🏃</div> Workouts</button>
+      <button class="rtab rtab-diet"           onclick="showTab('diet',this)">  <div class="rtab-icon">🥗</div> Diet</button>
+    </div>
+
+    <!-- DISEASE -->
+    <div class="result-panel active" id="panel-disease">
+      <div class="disease-panel-grid">
+        <div class="disease-main-card">
+          <div class="disease-label">Predicted condition</div>
+          <div class="disease-name-big">{{ predicted_disease }}</div>
+          <div class="disease-badge"><span class="disease-badge-dot"></span> Analysis Complete</div>
+          <p class="disease-note">Most likely condition from your reported symptoms. Explore tabs for description, precautions, medications, diet &amp; workouts.</p>
+        </div>
+        <div class="disease-side">
+          <div class="d-mini-card"><div class="d-mini-icon dmi-g">📋</div><div><div class="d-mini-title">Clinical Description</div><div class="d-mini-val">See Description tab</div></div></div>
+          <div class="d-mini-card"><div class="d-mini-icon dmi-b">💊</div><div><div class="d-mini-title">Medications Available</div><div class="d-mini-val">See Medications tab</div></div></div>
+          <div class="d-mini-card"><div class="d-mini-icon dmi-o">🛡</div><div><div class="d-mini-title">Precautions Identified</div><div class="d-mini-val">See Precaution tab</div></div></div>
+          <div class="d-mini-card"><div class="d-mini-icon dmi-y">🥗</div><div><div class="d-mini-title">Diet Recommendations</div><div class="d-mini-val">See Diet tab</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESCRIPTION -->
+    <div class="result-panel" id="panel-desc">
+      <div class="desc-panel-wrap">
+        <div class="desc-header"><div class="desc-icon-big">📋</div><div><div class="desc-h-title">Clinical Description</div><div class="desc-h-sub">What this condition means for you</div></div></div>
+        <div class="desc-body"><p class="desc-text">{{ dis_des }}</p></div>
+      </div>
+    </div>
+
+    <!-- PRECAUTION -->
+    <div class="result-panel" id="panel-prec">
+      <div class="list-panel-wrap">
+        <div class="lp-header lph-prec"><div class="lp-icon lpi-prec">🛡</div><div><div class="lp-title">Precautions to Follow</div><div class="lp-sub">Important safety steps</div></div></div>
+        <div class="lp-body"><div class="items-masonry">{% for i in my_precautions %}<div class="ritem ritem-prec"><div class="ritem-num">{{ loop.index }}</div>{{ i }}</div>{% endfor %}</div></div>
+      </div>
+    </div>
+
+    <!-- MEDICATIONS -->
+    <div class="result-panel" id="panel-meds">
+      <div class="list-panel-wrap">
+        <div class="lp-header lph-meds"><div class="lp-icon lpi-meds">💊</div><div><div class="lp-title">Recommended Medications</div><div class="lp-sub">Common treatments for this condition</div></div></div>
+        <div class="lp-body"><div class="items-masonry">{% for i in medications %}<div class="ritem ritem-meds"><div class="ritem-num">{{ loop.index }}</div>{{ i }}</div>{% endfor %}</div></div>
+      </div>
+    </div>
+
+    <!-- WORKOUTS -->
+    <div class="result-panel" id="panel-work">
+      <div class="list-panel-wrap">
+        <div class="lp-header lph-work"><div class="lp-icon lpi-work">🏃</div><div><div class="lp-title">Workout &amp; Activity</div><div class="lp-sub">Physical wellness recommendations</div></div></div>
+        <div class="lp-body"><div class="items-masonry">{% for i in workout %}<div class="ritem ritem-work"><div class="ritem-num">{{ loop.index }}</div>{{ i }}</div>{% endfor %}</div></div>
+      </div>
+    </div>
+
+    <!-- DIET -->
+    <div class="result-panel" id="panel-diet">
+      <div class="list-panel-wrap">
+        <div class="lp-header lph-diet"><div class="lp-icon lpi-diet">🥗</div><div><div class="lp-title">Diet Plan</div><div class="lp-sub">Nutritional guidance for recovery</div></div></div>
+        <div class="lp-body"><div class="items-masonry">{% for i in my_diet %}<div class="ritem ritem-diet"><div class="ritem-num">{{ loop.index }}</div>{{ i }}</div>{% endfor %}</div></div>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <span style="font-size:1.05rem;flex-shrink:0;margin-top:1px">⚠️</span>
+      <div><strong>Medical Disclaimer:</strong> These results are for informational purposes only. Always consult a qualified physician before starting any treatment or medication.</div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand-col">
+      <div class="brand-name-f"><div class="brand-orb" style="width:30px;height:30px;font-size:.82rem">✚</div> Health Care Center</div>
+      <p>AI-powered symptom analysis and personalized health guidance. For informational purposes only.</p>
+    </div>
+    <div class="footer-col"><h4>Navigation</h4><a href="/">Home</a><a href="/about">About</a><a href="/blog">Blog</a></div>
+    <div class="footer-col"><h4>Support</h4><a href="/contact">Contact</a><a href="/developer">Developer</a></div>
+    <div class="footer-col"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Disclaimer</a></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Health Care Center. All rights reserved.</span>
+    <span>Not a substitute for medical advice</span>
+  </div>
+</footer>
+
+</div><!-- /page-wrapper -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ══ ALL SYMPTOMS from CSV (with severity weight) ══ */
+const ALL_SYMPTOMS = [
+  {name:"abdominal_pain",w:4},{name:"abnormal_menstruation",w:6},{name:"acidity",w:3},
+  {name:"acute_liver_failure",w:6},{name:"altered_sensorium",w:4},{name:"anxiety",w:4},
+  {name:"back_pain",w:3},{name:"belly_pain",w:4},{name:"blackheads",w:3},
+  {name:"bladder_discomfort",w:4},{name:"blister",w:4},{name:"blood_in_sputum",w:5},
+  {name:"bloody_stool",w:5},{name:"blurred_and_distorted_vision",w:3},{name:"breathlessness",w:4},
+  {name:"brittle_nails",w:3},{name:"bruising",w:4},{name:"burning_micturition",w:6},
+  {name:"chest_pain",w:7},{name:"chills",w:3},{name:"cold_hands_and_feets",w:5},
+  {name:"congestion",w:4},{name:"constipation",w:4},{name:"continuous_feel_of_urine",w:6},
+  {name:"continuous_sneezing",w:4},{name:"cough",w:4},{name:"cramps",w:4},
+  {name:"dark_urine",w:4},{name:"dehydration",w:4},{name:"depression",w:3},
+  {name:"diarrhoea",w:6},{name:"dizziness",w:4},{name:"excessive_hunger",w:4},
+  {name:"fast_heart_rate",w:5},{name:"fatigue",w:4},{name:"fluid_overload",w:6},
+  {name:"headache",w:3},{name:"high_fever",w:7},{name:"hip_joint_pain",w:5},
+  {name:"indigestion",w:5},{name:"internal_itching",w:4},{name:"irregular_sugar_level",w:5},
+  {name:"irritability",w:3},{name:"itching",w:1},{name:"joint_pain",w:3},
+  {name:"knee_pain",w:3},{name:"lack_of_concentration",w:3},{name:"lethargy",w:2},
+  {name:"loss_of_appetite",w:4},{name:"loss_of_balance",w:4},{name:"loss_of_smell",w:3},
+  {name:"malaise",w:6},{name:"mild_fever",w:5},{name:"mood_swings",w:3},
+  {name:"muscle_pain",w:1},{name:"muscle_wasting",w:3},{name:"muscle_weakness",w:3},
+  {name:"nausea",w:5},{name:"neck_pain",w:5},{name:"nodal_skin_eruptions",w:4},
+  {name:"obesity",w:4},{name:"pain_behind_the_eyes",w:4},{name:"painful_walking",w:4},
+  {name:"palpitations",w:4},{name:"passage_of_gases",w:5},{name:"patches_in_throat",w:6},
+  {name:"phlegm",w:2},{name:"polyuria",w:4},{name:"puffy_face_and_eyes",w:4},
+  {name:"pus_filled_pimples",w:4},{name:"red_spots_over_body",w:5},{name:"redness_of_eyes",w:4},
+  {name:"restlessness",w:5},{name:"runny_nose",w:5},{name:"shivering",w:5},
+  {name:"skin_peeling",w:3},{name:"skin_rash",w:3},{name:"slurred_speech",w:4},
+  {name:"spinning_movements",w:6},{name:"spotting_urination",w:6},{name:"stiff_neck",w:5},
+  {name:"stomach_pain",w:5},{name:"sunken_eyes",w:3},{name:"sweating",w:3},
+  {name:"swelled_lymph_nodes",w:6},{name:"swelling_joints",w:5},{name:"swelling_of_stomach",w:7},
+  {name:"throat_irritation",w:4},{name:"ulcers_on_tongue",w:4},{name:"unsteadiness",w:5},
+  {name:"visual_disturbances",w:3},{name:"vomiting",w:5},{name:"watering_from_eyes",w:4},
+  {name:"weakness_in_limbs",w:5},{name:"weight_gain",w:3},{name:"weight_loss",w:3},
+  {name:"yellow_urine",w:4},{name:"yellowing_of_eyes",w:4},{name:"yellowish_skin",w:3}
+];
+
+function formatName(s){ return s.replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase()); }
+function weightLabel(w){ if(w>=7)return['High','sw-high']; if(w>=4)return['Moderate','sw-med']; return['Mild','sw-low']; }
+
+/* ══ Selected symptoms state ══ */
+let selected = [];
+
+function addSymptom(sym, w, qtBtn){
+  if(selected.find(s=>s.name===sym)) return;
+  selected.push({name:sym, w});
+  renderChips();
+  if(qtBtn) qtBtn.classList.add('used');
+  document.getElementById('symptomSearch').value = '';
+  closeSugg();
+  document.getElementById('clearSearch').classList.remove('show');
+}
+
+function removeSymptom(sym){
+  selected = selected.filter(s=>s.name!==sym);
+  renderChips();
+  // re-enable quick tag
+  const qt = document.querySelector(`.qtag[data-sym="${sym}"]`);
+  if(qt) qt.classList.remove('used');
+}
+
+function renderChips(){
+  const container = document.getElementById('selectedChips');
+  document.getElementById('chipCount').textContent = selected.length;
+  container.innerHTML = selected.map(s=>`
+    <span class="chip">
+      ${formatName(s.name)}
+      <button class="chip-remove" type="button" onclick="removeSymptom('${s.name}')" title="Remove">✕</button>
+    </span>
+  `).join('');
+}
+
+/* ══ Form submit — build hidden field ══ */
+document.getElementById('symptomForm').addEventListener('submit', function(e){
+  if(selected.length === 0){
+    e.preventDefault();
+    document.getElementById('symptomSearch').focus();
+    document.getElementById('symptomSearch').style.borderColor = '#ff5252';
+    setTimeout(()=>document.getElementById('symptomSearch').style.borderColor='',1800);
+    return;
+  }
+  document.getElementById('symptomsHidden').value = selected.map(s=>s.name).join(',');
+});
+
+/* ══ Autocomplete ══ */
+const searchInp = document.getElementById('symptomSearch');
+const suggBox   = document.getElementById('suggBox');
+let focusIdx = -1;
+
+function openSugg(items){
+  focusIdx = -1;
+  suggBox.innerHTML = items.map((s,i)=>{
+    const [lbl,cls] = weightLabel(s.w);
+    return `<div class="suggestion-item" data-sym="${s.name}" data-w="${s.w}" data-idx="${i}" onclick="addSymptom('${s.name}',${s.w})">
+      <span class="sug-icon">🔹</span>
+      ${formatName(s.name)}
+      <span class="sug-weight ${cls}">${lbl}</span>
+    </div>`;
+  }).join('');
+  suggBox.classList.add('open');
+}
+function closeSugg(){ suggBox.classList.remove('open'); suggBox.innerHTML=''; focusIdx=-1; }
+
+searchInp.addEventListener('input', function(){
+  const q = this.value.trim().toLowerCase().replace(/\s+/g,'_');
+  document.getElementById('clearSearch').classList.toggle('show', this.value.length>0);
+  if(!q){ closeSugg(); return; }
+  const matches = ALL_SYMPTOMS.filter(s=>
+    s.name.includes(q) && !selected.find(sel=>sel.name===s.name)
+  ).slice(0,8);
+  if(matches.length) openSugg(matches); else closeSugg();
+});
+
+searchInp.addEventListener('keydown', function(e){
+  const items = suggBox.querySelectorAll('.suggestion-item');
+  if(e.key==='ArrowDown'){ e.preventDefault(); focusIdx=Math.min(focusIdx+1,items.length-1); items.forEach((el,i)=>el.classList.toggle('focused',i===focusIdx)); }
+  else if(e.key==='ArrowUp'){ e.preventDefault(); focusIdx=Math.max(focusIdx-1,0); items.forEach((el,i)=>el.classList.toggle('focused',i===focusIdx)); }
+  else if(e.key==='Enter' && focusIdx>=0){ e.preventDefault(); const el=items[focusIdx]; addSymptom(el.dataset.sym,parseInt(el.dataset.w)); }
+  else if(e.key==='Escape') closeSugg();
+});
+
+document.getElementById('clearSearch').addEventListener('click',()=>{
+  searchInp.value=''; closeSugg();
+  document.getElementById('clearSearch').classList.remove('show');
+  searchInp.focus();
+});
+
+document.addEventListener('click',e=>{ if(!e.target.closest('.input-wrap')) closeSugg(); });
+
+/* ══ Voice input ══ */
+document.getElementById('voiceBtn').addEventListener('click', function(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ alert('Speech recognition not supported.'); return; }
+  const rec=new SR(); rec.lang='en-US';
+  this.innerHTML='<span class="vdot"></span> Listening…'; this.classList.add('listening');
+  rec.onresult=e=>{
+    const txt=e.results[0][0].transcript.toLowerCase();
+    document.getElementById('transcription').textContent='✓ Heard: '+txt;
+    // try to match spoken words to symptoms
+    const words = txt.split(/[\s,]+/);
+    words.forEach(w=>{
+      const match = ALL_SYMPTOMS.find(s=>s.name.replace(/_/g,' ')===w || s.name===w.replace(/\s/g,'_'));
+      if(match && !selected.find(s=>s.name===match.name)) addSymptom(match.name,match.w);
+    });
+    // fallback: put raw text in search
+    if(selected.length===0) searchInp.value = txt;
+  };
+  rec.onend=()=>{ this.innerHTML='<span class="vdot"></span> Voice input'; this.classList.remove('listening'); };
+  rec.start();
+});
+
+/* ══ Tab switching ══ */
+function showTab(name,btn){
+  document.querySelectorAll('.result-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.rtab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ══ Scroll reveal ══ */
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{ if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('visible'),i*80); obs.unobserve(e.target); } });
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* ══ Auto-scroll to results ══ */
+window.addEventListener('DOMContentLoaded',()=>{
+  const r=document.getElementById('resultsArea');
+  if(r) setTimeout(()=>r.scrollIntoView({behavior:'smooth',block:'start'}),420);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Blog | Medical Health Center</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f8f6;
+    color:#333;
+    line-height:1.8;
+}
+
+/* HERO SECTION */
+
+.hero{
+    background:linear-gradient(135deg,#125704, #125704);
+    color:white;
+    text-align:center;
+    padding:90px 20px;
+}
+
+.hero h1{
+    font-size:3rem;
+    margin-bottom:15px;
+    font-weight:700;
+}
+
+.hero p{
+    max-width:900px;
+    margin:auto;
+    font-size:1.1rem;
+}
+
+/* MAIN CONTAINER */
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:70px 20px;
+}
+
+/* BLOG SECTIONS */
+
+.section{
+    background:white;
+    padding:35px;
+    margin-bottom:30px;
+    border-left:6px solid #125704;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    transition:all .3s ease;
+}
+
+.section:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.12);
+}
+
+.section h2{
+    color:#125704;
+    margin-bottom:15px;
+    font-size:2rem;
+}
+
+.section p{
+    color:#555;
+    font-size:1.05rem;
+}
+
+.section ul{
+    margin-top:10px;
+    padding-left:25px;
+}
+
+.section li{
+    margin-bottom:10px;
+    color:#555;
+}
+
+/* CTA */
+
+.cta{
+    background:linear-gradient(135deg,#125704,#1e7a08);
+    color:white;
+    text-align:center;
+    padding:60px 30px;
+    border-radius:20px;
+    margin-top:40px;
+}
+
+.cta h2{
+    margin-bottom:15px;
+    font-size:2rem;
+}
+
+.cta p{
+    max-width:800px;
+    margin:auto;
+    font-size:1.05rem;
+}
+
+.cta button{
+    margin-top:25px;
+    padding:14px 35px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#125704;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.cta button:hover{
+    transform:scale(1.05);
+}
+
+/* FOOTER */
+
+footer{
+    background:#0b2d08;
+    color:white;
+    text-align:center;
+    padding:25px;
+    margin-top:60px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2.2rem;
+}
+
+.section{
+    padding:25px;
+}
+
+.section h2{
+    font-size:1.6rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <h1>Project Blog</h1>
+
+    <p>
+        Building a Symptom-Based Disease Diagnosis Web Application using
+        Machine Learning and Flask to provide intelligent healthcare insights
+        and improve health awareness through technology.
+    </p>
+
+</section>
+
+<!-- CONTENT -->
+
+<div class="container">
+
+    <div class="section">
+
+        <h2>Introduction</h2>
+
+        <p>
+            In today's digital era, access to reliable healthcare information
+            has become more important than ever. People often experience
+            symptoms and seek quick guidance about potential health conditions
+            before consulting a healthcare professional.
+        </p>
+
+        <p>
+            To address this challenge, I developed a Symptom-Based Disease
+            Diagnosis Web Application using Machine Learning and Flask.
+            This project combines healthcare knowledge with artificial
+            intelligence to provide users with preliminary health insights
+            based on their reported symptoms.
+        </p>
+
+    </div>
+
+    <div class="section">
+
+        <h2>The Problem</h2>
+
+        <p>
+            Healthcare information is widely available online, but finding
+            accurate and relevant information can often be confusing and
+            time-consuming.
+        </p>
+
+        <p>
+            Since multiple diseases can exhibit similar symptoms,
+            self-assessment becomes difficult. This inspired the development
+            of a system capable of analyzing symptoms and predicting
+            possible diseases quickly and effectively.
+        </p>
+
+    </div>
+
+    <div class="section">
+
+        <h2>The Solution</h2>
+
+        <p>
+            The web application allows users to enter the symptoms they are
+            experiencing and receive an AI-powered disease prediction.
+        </p>
+
+        <p>
+            By leveraging a Machine Learning model trained on healthcare
+            datasets, the platform predicts the most likely disease and
+            provides users with useful healthcare information and guidance.
+        </p>
+
+    </div>
+
+    <div class="section">
+
+        <h2>How the System Works</h2>
+
+        <ul>
+            <li><strong>Symptom Input:</strong> Users enter symptoms through a simple interface.</li>
+
+            <li><strong>Machine Learning Model:</strong> A Decision Tree Classifier analyzes symptom patterns.</li>
+
+            <li><strong>Disease Prediction:</strong> The trained model predicts the most probable disease.</li>
+
+            <li><strong>Health Information:</strong> Users receive descriptions, precautions, medications, dietary suggestions, and workout recommendations.</li>
+        </ul>
+
+    </div>
+
+    <div class="section">
+
+        <h2>Key Features</h2>
+
+        <ul>
+            <li>User-Friendly Interface</li>
+            <li>Machine Learning-Powered Predictions</li>
+            <li>Comprehensive Disease Information</li>
+            <li>Educational Healthcare Content</li>
+            <li>Fast and Accessible Platform</li>
+            <li>Instant Prediction Results</li>
+        </ul>
+
+    </div>
+
+    <div class="section">
+
+        <h2>Technologies Used</h2>
+
+        <ul>
+            <li>Python</li>
+            <li>Flask</li>
+            <li>Pandas</li>
+            <li>NumPy</li>
+            <li>Scikit-Learn</li>
+            <li>Decision Tree Classifier</li>
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>Bootstrap</li>
+        </ul>
+
+    </div>
+
+    <div class="section">
+
+        <h2>Future Enhancements</h2>
+
+        <p>
+            Future improvements may include Deep Learning integration,
+            real-time health monitoring, doctor consultation features,
+            multilingual support, and a dedicated mobile application.
+        </p>
+
+    </div>
+
+    <div class="section">
+
+        <h2>Conclusion</h2>
+
+        <p>
+            This Symptom-Based Disease Diagnosis Web Application demonstrates
+            how Artificial Intelligence and Machine Learning can be applied
+            to solve real-world healthcare challenges.
+        </p>
+
+        <p>
+            By combining intelligent disease prediction with healthcare
+            education, the platform helps users gain valuable insights while
+            promoting health awareness and informed decision-making.
+        </p>
+
+        <p>
+            As technology continues to transform healthcare, solutions like
+            this can contribute toward a future where healthcare information
+            becomes more accessible, reliable, and user-centric.
+        </p>
+
+    </div>
+
+    <div class="cta">
+
+        <h2>Empowering Healthcare Through Artificial Intelligence</h2>
+
+        <p>
+            Leveraging Machine Learning and Data Science to create smarter,
+            more accessible healthcare solutions that help people make
+            informed decisions about their well-being.
+        </p>
+
+        <button>Explore More</button>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Medical Health Center | AI-Powered Healthcare Platform</p>
+</footer>
+
+</body>
+</html>
